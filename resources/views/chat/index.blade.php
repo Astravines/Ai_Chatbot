@@ -1,11 +1,11 @@
 @extends('layouts.app')
 @section('title', 'chatbot')
 @section('content')
-<div class="flex flex-col bg-gray-50  h-screen ">
+<div class="flex flex-col h-screen ">
    <div class="container mx-auto px-4 py-6 flex-1 overflow-y-auto ">
-    <div class="max-w-4xl mx-auto">
-        <div class="rounded-xl  p-6 h-full">
-            <div id="LoadMessage" class="space-y-4 ">
+    <div class="max-w-4xl mx-auto h-full"> <!-- Added h-full to make it expand -->
+        <div class="rounded-xl h-full"> <!-- Removed p-6 to shift padding to LoadMessage -->
+            <div id="LoadMessage" class="space-y-4 bg-gray-100 p-6 rounded-2xl min-h-full">
                 {{-- Messages will appear here --}}
             </div>
         </div>

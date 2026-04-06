@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [ChatController::class, 'index'])->name('chat.index');
         Route::get('/list', [ChatController::class, 'chatList'])->name('chat.list');
         Route::post('/message', [ChatController::class, 'chatStore'])->name('chat.message');
-        Route::get('/message/{id}', [ChatController::class, 'chatDetail'])->name('chat.detail');
+        Route::get('/message/{id}', [ChatController::class, 'chatDetailPage'])->name('chat.detail_page');
     });
+    Route::get('api/chat/message/{id}', [ChatController::class, 'chatDetail'])->name('chat.detail');
 });

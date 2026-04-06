@@ -4,6 +4,7 @@ namespace App\Ai\Agents;
 
 use App\Models\History;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Concerns\RemembersConversations;
 use Laravel\Ai\Contracts\Agent;
@@ -34,7 +35,8 @@ class StudyAssistant implements Agent, Conversational, HasStructuredOutput, HasT
 
     public function messages(): iterable
     {
-        return History::where('user_id', $this->user->id)
+        return DB::table('agent_conversation_messages')
+            ->where('user_id', $this->user->id)
             ->latest()
             ->limit(50)
             ->get()

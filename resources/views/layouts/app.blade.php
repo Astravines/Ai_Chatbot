@@ -10,17 +10,38 @@
     <title>@yield('title')</title>
     <style>
     body {
-        transition: background-color 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease;
     }
     body.dark {
-        background-color: #111827;
+        background-color: #000000 !important;
+        color: #ffffff;
     }
+    body.dark .bg-gray-50, 
     body.dark .bg-white {
-        background-color: #1f2937;
+        background-color: #000000 !important;
+        color: #ffffff !important;
     }
-    body.dark .text-gray-800 {
-        color: #f3f4f6;
+    body.dark .bg-slate-800 {
+        background-color: #000000 !important;
+        border-right: 1px solid #1f2937 !important;
     }
+    body.dark #chatList li.bg-white {
+        border: 1px solid #374151 !important;
+    }
+    body.dark .border-gray-300 {
+        border-color: #3e4e68 !important;
+    }
+    body.dark .text-gray-800,{
+        color: #f3f4f6 !important;
+        
+    }
+    
+    body.dark input {
+        background-color: #1f2937 !important;
+        color: #ffffff !important;
+        border-color: #3f3f46 !important;
+    }
+    
        .custom-scrollbar {
         scrollbar-width: none;
       
@@ -50,7 +71,7 @@
     }
 </style>
 </head>
-<body>
+<body class="bg-gray-50 dark:bg-black">
     <div class="flex min-h-screen">
         @include('partials.sidebar')
         <div class="flex-1">

@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Ai\Agents\StudyAssistant;
 use App\Models\agent_conversations;
+use App\Models\agent_conversation_messages;
 use App\Models\History;
-use Attribute;
+use Illuminate\Support\Facades\DB;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -21,7 +23,8 @@ class ChatController extends Controller
     public function chatList()
     {
         $user = Auth::user();
-        $conversations = agent_conversations::where('user_id', $user->id)
+        $conversations = DB::table('agent_conversations')
+            ->where('user_id', $user->id)
             ->orderBy('updated_at', 'desc')
             ->get();
         return response()->json([
@@ -74,8 +77,20 @@ class ChatController extends Controller
         }
     }
 
+    public function chatDetailPage($id)
+    {
+
+        return view('chat.detail', ['conversation_id' => $id]);
+    }
+
     public function chatDetail($id)
     {
-        return view('chat.detail', ['conversation_id' => $id]);
+        $history = DB::table('agent_conversation_messages')
+            ->where('conversation_id', $id)
+            ->orderBy('created_at', 'asc')
+            ->get();
+        return response()->json([
+            'history' => $history
+        ]);
     }
 }
